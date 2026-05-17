@@ -15,17 +15,26 @@ const second = 1000,
   minute = second * 60,
   hour = minute * 60,
   day = hour * 24;
-let countDown = new Date('Oct 22, 2023 00:00:00').getTime(),
+
+// Countdown: 5 seconds from page load
+let countDown = new Date().getTime() + 5 * second,
   x = setInterval(function () {
     let now = new Date().getTime(),
       distance = countDown - now;
-    // document.getElementById('days').innerText = Math.floor(distance / (day)),
-    document.getElementById('hours').innerText = Math.floor(distance / (hour)),
-      document.getElementById('minutes').innerText = Math.floor((distance % (hour)) / (minute)),
-      document.getElementById('seconds').innerText = Math.floor((distance % (minute)) / second);
 
-    if (distance < 0) {
+    // Show only seconds remaining
+    const secs = Math.max(0, Math.ceil(distance / second));
+    document.getElementById('seconds').innerText = secs;
 
+    // Pulse glow on each tick
+    const circle = document.querySelector('.timer-circle');
+    if (circle) {
+      circle.classList.remove('tick');
+      void circle.offsetWidth; // force reflow
+      circle.classList.add('tick');
+    }
+
+    if (distance <= 0) {
       timer.classList.add('d-none');
       confetti();
       clearInterval(x);

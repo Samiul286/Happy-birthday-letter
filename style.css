@@ -258,10 +258,100 @@ h1 {
   position: relative;
   top: auto;
   margin: 0 auto;
-  padding: 50px 15px 20px;
+  padding: 40px 15px 20px;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
 }
 
+/* Label above the circle */
+.timer-label {
+  font-family: 'Hind Siliguri', 'Quicksand', sans-serif;
+  font-size: clamp(18px, 5vw, 26px);
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(212, 65, 71, 0.5);
+  letter-spacing: 2px;
+  margin: 0;
+  animation: label-fade-in 0.8s ease both;
+}
+
+@keyframes label-fade-in {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Glowing countdown circle */
+.timer-circle {
+  position: relative;
+  width: clamp(110px, 28vw, 150px);
+  height: clamp(110px, 28vw, 150px);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 4px solid rgba(255, 255, 255, 0.5);
+  box-shadow:
+    0 0 0 6px rgba(212, 65, 71, 0.25),
+    0 0 30px rgba(212, 65, 71, 0.4),
+    0 8px 24px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Rotating ring animation */
+  animation: ring-spin 1s linear infinite;
+}
+
+/* Spinning ring overlay */
+.timer-circle::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 4px solid transparent;
+  border-top-color: #D44147;
+  border-right-color: #f9a8b8;
+  animation: ring-spin 1s linear infinite;
+}
+
+@keyframes ring-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* The number itself doesn't spin */
+.timer-circle #seconds {
+  font-family: 'Quicksand', sans-serif;
+  font-size: clamp(42px, 11vw, 72px);
+  font-weight: 700;
+  color: #fff;
+  text-shadow:
+    0 2px 10px rgba(212, 65, 71, 0.7),
+    0 0 20px rgba(255, 255, 255, 0.4);
+  line-height: 1;
+  /* Counter-rotate so number stays upright */
+  animation: ring-counter 1s linear infinite;
+  display: block;
+}
+
+@keyframes ring-counter {
+  to { transform: rotate(-360deg); }
+}
+
+/* Pulse glow on each tick */
+.timer-circle.tick {
+  animation: tick-pulse 0.3s ease;
+}
+
+@keyframes tick-pulse {
+  0%   { box-shadow: 0 0 0 6px rgba(212,65,71,0.25), 0 0 30px rgba(212,65,71,0.4); }
+  50%  { box-shadow: 0 0 0 12px rgba(212,65,71,0.45), 0 0 50px rgba(212,65,71,0.7); }
+  100% { box-shadow: 0 0 0 6px rgba(212,65,71,0.25), 0 0 30px rgba(212,65,71,0.4); }
+}
+
+/* Keep old li styles harmless */
 li {
   display: inline-block;
   font-size: clamp(12px, 3vw, 16px);
